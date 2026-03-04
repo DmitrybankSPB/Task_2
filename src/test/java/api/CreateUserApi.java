@@ -1,5 +1,6 @@
 package api;
 
+import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import model.CreateUser;
@@ -12,10 +13,11 @@ public class CreateUserApi {
     private final String CREATE_USER_PATH = "api/auth/register";
     private final String DELETE_USER = "api/auth/user";
 
-    @Step ("Создание пользователя с email: {CreateUser.email}")
+    @Step ("Создание пользователя")
     public Response createUser (CreateUser createUser){
+        Allure.parameter("email", createUser.getEmail());
+
         Response response = given()
-                .header("Content-type", "pplication/json")
                 .body(createUser)
                 .when()
                 .post(CREATE_USER_PATH);
@@ -24,7 +26,7 @@ public class CreateUserApi {
 
     @Step ("Проверка создания пользователя (success: true) и статус код (200)")
     public void checkSuccessTrueAndCorrectStatusCode(Response response){
-        response.then().assertThat().body("success", equalTo("true"))
+        response.then().assertThat().body("success", equalTo(true))
                 .and().statusCode(200);
     }
 
