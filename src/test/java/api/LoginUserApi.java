@@ -4,7 +4,8 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import model.LoginUser;
 
-import static io.restassured.path.xml.XmlPath.given;
+
+import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 
 public class LoginUserApi {
@@ -16,6 +17,7 @@ public class LoginUserApi {
 
         Response response = given()
                                 .body(loginUser)
+                .log().all()
                                 .when()
                                 .post(LOGIN_PATH);
         return response;

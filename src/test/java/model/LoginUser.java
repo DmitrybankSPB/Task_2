@@ -21,7 +21,7 @@ public class LoginUser {
         this.password = password;
     }
 
-    public LoginUser(String password, String email) {
+    public LoginUser(String email, String password) {
         this.password = password;
         this.email = email;
     }
