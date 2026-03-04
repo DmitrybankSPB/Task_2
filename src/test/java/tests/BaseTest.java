@@ -15,6 +15,5 @@ public class BaseTest {
     RestAssured.baseURI = "https://stellarburgers.education-services.ru/";
     RestAssured.requestSpecification = given()
             .header("Content-type", "application/json");
-
 }
 }
