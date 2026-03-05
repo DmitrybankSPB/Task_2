@@ -11,11 +11,12 @@ public class ChangeUserDataApi {
 
     private final String CHANGE_USER_PATH = "/api/auth/user";
 
-    @Step ("Меняем e-mail авторизованного пользователя")
-    public Response changeEmailCorrectUser(String accessToken, ChangeUserData changeUserData){
+    @Step ("Меняем данные авторизованного пользователя")
+    public Response changeDataOfAuthorizationUser(String accessToken, ChangeUserData changeUserData){
 
         Response response = given()
-                .header("Autorization", accessToken)
+                .header("Authorization", accessToken)
+                .log().all()
                 .body(changeUserData)
                 .when()
                 .patch(CHANGE_USER_PATH);
@@ -23,15 +24,15 @@ public class ChangeUserDataApi {
         return response;
     }
 
-    @Step ("Проверяем корректность изменения e-mail")
-    public void checkCorrectChangeEmail(Response response){
+    @Step ("Проверяем корректность изменения данных")
+    public void checkCorrectChangeData(Response response){
 
         response.then().assertThat().body("success", equalTo(true))
                 .and().statusCode(200);
     }
 
-    @Step ("меняем e-mail неавторизованного пользователя")
-    public Response changeEmailNotAutorizationUser(ChangeUserData changeUserData){
+    @Step ("меняем данные неавторизованного пользователя")
+    public Response changeDataNotAuthorizationUser(ChangeUserData changeUserData){
         Response response = given()
                 .body(changeUserData)
                 .when()
