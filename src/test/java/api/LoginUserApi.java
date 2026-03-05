@@ -17,7 +17,6 @@ public class LoginUserApi {
 
         Response response = given()
                                 .body(loginUser)
-                .log().all()
                                 .when()
                                 .post(LOGIN_PATH);
         return response;
