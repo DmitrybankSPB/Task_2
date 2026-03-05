@@ -22,7 +22,10 @@ public class IngredientsApi {
     }
 
     @Step ("Получаем случайный ингредиент с типом bun")
-    public String getRandomBunHash(Response response){
+    public String getRandomBunHash(){
+        Response response = given()
+                .when()
+                .get(INGREDIENT_PATH);
 
         List<String> buns = response.then()
                 .statusCode(200)
@@ -33,7 +36,10 @@ public class IngredientsApi {
     }
 
     @Step ("Получаем случайный ингредиент")
-    public String getRandomFillings(Response response){
+    public String getRandomFillingsHash(){
+        Response response = given()
+                .when()
+                .get(INGREDIENT_PATH);
 
         List <String> fillings = response.then().statusCode(200)
                 .extract()
@@ -42,5 +48,16 @@ public class IngredientsApi {
         return fillings.get(new Random().nextInt(fillings.size()));
     }
 
+    @Step ("Получаем корректный список ингридиентов для заказа")
+    public List<String> getCorrectListOfIngredients(){
 
+        String bun = getRandomBunHash();
+        String fillings = getRandomFillingsHash();
+
+        return List.of(
+                bun,
+                fillings,
+                bun
+        );
+    }
 }
