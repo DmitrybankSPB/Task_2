@@ -4,6 +4,7 @@ import api.CreateUserApi;
 import io.restassured.response.Response;
 import model.CreateUser;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;
@@ -14,6 +15,7 @@ public class CreateUserTests extends BaseTest{
     private String accessToken;
 
     @Test
+    @DisplayName("Создание уникальное пользователя")
     public void createNewUserAndCheckSuccess(){
         CreateUser createUser = new CreateUser("user" + UUID.randomUUID() +"@mail.ru", "password", "Zigmund");
 
@@ -23,6 +25,7 @@ public class CreateUserTests extends BaseTest{
     }
 
     @Test
+    @DisplayName("Создание пользователя, ранее зарегистрированного")
     public void createUserWhoAlreadyExists(){
         CreateUser createUser = new CreateUser("user" + UUID.randomUUID() +"@mail.ru", "password", "Zigmund");
 
@@ -34,6 +37,7 @@ public class CreateUserTests extends BaseTest{
     }
 
     @Test
+    @DisplayName("Создание пользователя  без заполнения поля email")
     public void createUserWithoutEmail() {
         CreateUser createUser = new CreateUser("", "password", "Zigmund");
 

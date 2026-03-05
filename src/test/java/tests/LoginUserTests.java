@@ -7,6 +7,7 @@ import model.CreateUser;
 import model.LoginUser;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;
@@ -31,6 +32,7 @@ public class LoginUserTests extends BaseTest{
     }
 
     @Test
+    @DisplayName("Логин под существующим")
     public void loginUser(){
         LoginUser loginUser = new LoginUser(createUser.getEmail(), createUser.getPassword());
         Response response = loginUserApi.loginUser(loginUser);
@@ -39,6 +41,7 @@ public class LoginUserTests extends BaseTest{
     }
 
     @Test
+    @DisplayName("Логин пользователя с неверным логином")
     public void loginUserWithWrongEmail(){
         LoginUser loginUser = new LoginUser(createUser.getEmail() + "1", createUser.getPassword());
         Response response = loginUserApi.loginUser(loginUser);
@@ -46,6 +49,7 @@ public class LoginUserTests extends BaseTest{
     }
 
     @Test
+    @DisplayName("Логин пользователя с неверным паролем")
     public void loginWithWrongPassword(){
         LoginUser loginUser = new LoginUser(createUser.getEmail(), createUser.getPassword() + "1");
         Response response = loginUserApi.loginUser(loginUser);
