@@ -3,18 +3,14 @@ package tests;
 import api.CreateOrderApi;
 import api.CreateUserApi;
 import api.IngredientsApi;
-import api.LoginUserApi;
-import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import model.CreateOrder;
 import model.CreateUser;
-import model.LoginUser;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import javax.naming.spi.ResolveResult;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
@@ -22,10 +18,9 @@ import java.util.UUID;
 public class CreateOrderTests extends BaseTest {
 
     CreateOrderApi createOrderApi = new CreateOrderApi();
-    LoginUserApi loginUserApi = new LoginUserApi();
     CreateUserApi createUserApi = new CreateUserApi();
+    IngredientsApi ingredientsApi = new IngredientsApi();
     private CreateUser createUser;
-    private LoginUser loginUser;
     private String accessToken;
 
     @BeforeEach
@@ -42,10 +37,6 @@ public class CreateOrderTests extends BaseTest {
     @DisplayName("Создание заказа с авторизацией")
     public void createOrderWithAuthorization(){
 
-       /* loginUser = new LoginUser(createUser.getEmail(), createUser.getPassword());
-        Response login = loginUserApi.loginUser(loginUser);
-        accessToken = loginUserApi.getAccessToken(login);*/
-        IngredientsApi ingredientsApi = new IngredientsApi();
         List<String> ingredients = ingredientsApi.getCorrectListOfIngredients();
         CreateOrder createOrder = new CreateOrder(ingredients);
 
@@ -58,7 +49,6 @@ public class CreateOrderTests extends BaseTest {
     @DisplayName("Создание заказа без авторизации")
     public void creteOrderWithoutAuthorization(){
 
-        IngredientsApi ingredientsApi = new IngredientsApi();
         List<String> ingredients = ingredientsApi.getCorrectListOfIngredients();
         CreateOrder createOrder = new CreateOrder(ingredients);
 

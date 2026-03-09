@@ -14,7 +14,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.UUID;
 
-import static io.restassured.RestAssured.given;
 
 public class ChangeDataUserTests extends BaseTest {
 

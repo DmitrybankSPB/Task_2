@@ -16,7 +16,6 @@ public class ChangeUserDataApi {
 
         Response response = given()
                 .header("Authorization", accessToken)
-                .log().all()
                 .body(changeUserData)
                 .when()
                 .patch(CHANGE_USER_PATH);

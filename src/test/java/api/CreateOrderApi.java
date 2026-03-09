@@ -4,9 +4,6 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import model.CreateOrder;
 
-import java.util.Collections;
-import java.util.List;
-
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
