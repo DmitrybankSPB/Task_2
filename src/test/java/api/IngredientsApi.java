@@ -10,7 +10,7 @@ import static io.restassured.RestAssured.given;
 
 public class IngredientsApi {
 
-    private final String INGREDIENT_PATH = "api/ingredients";
+    private final String INGREDIENT_PATH = "/api/ingredients";
 
     @Step("Получаем список ингредиентов")
     public Response getIngredientsData(){
@@ -21,43 +21,30 @@ public class IngredientsApi {
         return response;
     }
 
-    @Step ("Получаем случайный ингредиент с типом bun")
-    public String getRandomBunHash(){
-        Response response = given()
-                .when()
-                .get(INGREDIENT_PATH);
+    @Step ("Получаем список случайных ингредиентов")
+    public List<String> getCorrectListOfIngredients() {
+        Response response = getIngredientsData();
 
         List<String> buns = response.then()
                 .statusCode(200)
                 .extract()
-                .path("data.findAll {it.type = 'bun'}._id");
+                .path("data.findAll {it.type == 'bun'}._id");
 
-        return buns.get(new Random().nextInt(buns.size()));
-    }
-
-    @Step ("Получаем случайный ингредиент")
-    public String getRandomFillingsHash(){
-        Response response = given()
-                .when()
-                .get(INGREDIENT_PATH);
-
-        List <String> fillings = response.then().statusCode(200)
+        List<String> fillings = response.then()
                 .extract()
                 .path("data.findAll {it.type != 'bun'}._id");
 
-        return fillings.get(new Random().nextInt(fillings.size()));
-    }
+        Random random = new Random();
 
-    @Step ("Получаем корректный список ингридиентов для заказа")
-    public List<String> getCorrectListOfIngredients(){
-
-        String bun = getRandomBunHash();
-        String fillings = getRandomFillingsHash();
+        String bun = buns.get(random.nextInt(buns.size()));
+        String filling = fillings.get(random.nextInt(fillings.size()));
 
         return List.of(
                 bun,
-                fillings,
+                filling,
                 bun
         );
     }
 }
+
+

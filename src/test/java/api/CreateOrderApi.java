@@ -13,9 +13,9 @@ import static org.hamcrest.Matchers.*;
 
 public class CreateOrderApi {
 
-    private final String CREATE_ORDER_PATH = "api/orders";
+    private final String CREATE_ORDER_PATH = "/api/orders";
 
-    @Step ("Создание заказа")
+    @Step ("Создание заказа с авторизацией")
     public Response createOrder(CreateOrder createOrder, String accessToken){
         Response response = given()
                 .header("Authorization", accessToken)
@@ -25,20 +25,25 @@ public class CreateOrderApi {
         return response;
     }
 
-    @Step("Создание заказа с авторизацией")
+    @Step ("Создание заказа без авторизации")
+    public Response createOrderWithoutAuthorization(CreateOrder createOrder){
+        Response response = given()
+                .body(createOrder)
+                .when()
+                .post(CREATE_ORDER_PATH);
+        return response;
+    }
+
+    @Step("Проверка создания заказа с авторизацией")
     public void createOrderWithAuthorization(Response response){
 
-        response.then().assertThat().body("owner.createdAt", notNullValue())
+        response.then().assertThat().body("order.number", notNullValue())
                 .and().statusCode(200);
 
     }
 
-    @Step("Создание заказа без авторизации")
-    public void createOrderWithoutAuthorization(Response response) {
-
-        IngredientsApi ingredientsApi = new IngredientsApi();
-        List<String> ingredients = ingredientsApi.getCorrectListOfIngredients();
-        CreateOrder createOrder = new CreateOrder (ingredients);
+    @Step("Проверка создания заказа без авторизации")
+    public void checkCreateOrderWithoutAuthorization(Response response) {
 
         response.then().assertThat().body("order.number", notNullValue())
                 .and().statusCode(200);
@@ -47,19 +52,12 @@ public class CreateOrderApi {
     @Step ("Создание заказа без указания ингредиентов")
     public void createOrderWithoutIngredients(Response response){
 
-        List<String> ingredients = Collections.EMPTY_LIST;
-        CreateOrder createOrder = new CreateOrder (ingredients);
-
         response.then().assertThat().body("message", equalTo("Ingredient ids must be provided"))
                 .and().statusCode(400);
     }
 
     @Step ("Создание заказа с невалидным хэшем ингредиентов")
     public void createOrderWithWrongHashOfIngredients(Response response){
-
-
-        List<String> ingredients = List.of ("23rgfdve84hfe8hfe", "hdfuerbfuwebhe3313", "dhfgwuffquiey34");
-        CreateOrder createOrder = new CreateOrder(ingredients);
 
         response.then().assertThat().statusCode(500);
 

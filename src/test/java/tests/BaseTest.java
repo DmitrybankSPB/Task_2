@@ -12,8 +12,10 @@ public class BaseTest {
 
 @BeforeEach
     void setUp() {
+
     RestAssured.baseURI = "https://stellarburgers.education-services.ru/";
     RestAssured.requestSpecification = given()
+            .baseUri(RestAssured.baseURI)
             .header("Content-type", "application/json");
 }
 }
